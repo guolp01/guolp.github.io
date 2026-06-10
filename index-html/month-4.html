@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>4月作品 - 郭路平</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/font-awesome@4.7.0/css/font-awesome.min.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=ZCOOL+KuaiLe&family=Ma+Shan+Zheng&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: { main: '#FF8A29', paper: '#FFF9F0', line: '#444444' },
+                    fontFamily: { art: ['"Ma Shan Zheng"', '"ZCOOL KuaiLe"', 'sans-serif'] }
+                }
+            }
+        }
+    </script>
+    <style type="text/tailwindcss">
+        @layer utilities {
+            .hand-border { border: 2px solid #444; border-radius: 14px; box-shadow: 3px 3px 0 #FF8A29; }
+            .doodle-deco { background-image: radial-gradient(#ffc898 8%, transparent 8%); background-size: 20px 20px; opacity: 0.15; }
+            .card-hover { transition: all 0.25s ease; }
+            .card-hover:hover { transform: translateY(-5px); box-shadow: 5px 5px 0 #FF8A29; }
+            .fade-in { opacity: 0; transform: translateY(25px); animation: fadeIn 0.7s ease-out forwards; }
+            @keyframes fadeIn { to { opacity: 1; transform: translateY(0); } }
+        }
+    </style>
+</head>
+<body class="bg-paper text-line relative min-h-screen">
+    <div class="doodle-deco fixed inset-0 -z-10"></div>
+
+    <header class="py-8 px-4 fade-in">
+        <div class="max-w-6xl mx-auto flex flex-wrap items-center justify-between gap-4">
+            <a href="index.html" class="font-art text-main hover:underline"><i class="fa fa-arrow-left mr-1"></i> 返回首页</a>
+            <h1 class="text-3xl font-art font-bold text-main">4月 插画作品</h1>
+        </div>
+    </header>
+
+    <main class="max-w-6xl mx-auto px-4 pb-16 fade-in">
+        <div id="uploadArea" class="mb-8">
+            <label class="hand-border bg-white px-5 py-3 inline-block cursor-pointer card-hover font-art">
+                <i class="fa fa-upload text-main mr-1"></i> 上传作品
+                <input type="file" id="upload" class="hidden" accept="image/*">
+            </label>
+        </div>
+        <div id="gallery" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+    </main>
+
+    <div id="imgModal" class="fixed inset-0 bg-black/90 z-50 hidden flex items-center justify-center p-4">
+        <img id="previewImg" class="max-w-full max-h-[90vh] object-contain rounded-lg">
+    </div>
+
+    <script src="month-template.js"></script>
+    <script>initMonthPage('4', '4月');</script>
+</body>
+</html>

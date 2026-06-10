@@ -1,0 +1,1176 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>2026年中总结
+              -郭路平</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            ink: '#1f2933',
+            muted: '#6b7280',
+            paper: '#fbfaf7',
+            card: '#ffffff',
+            line: '#e7e1d8',
+            accent: '#e98145',
+            sage: '#8fa996',
+            sky: '#8aa7c7'
+          },
+          fontFamily: {
+            sans: ['Inter', 'ui-sans-serif', 'system-ui', '-apple-system', 'BlinkMacSystemFont', 'PingFang SC', 'Microsoft YaHei', 'sans-serif']
+          },
+          boxShadow: {
+            soft: '0 16px 45px rgba(31, 41, 51, 0.08)',
+            lift: '0 24px 65px rgba(31, 41, 51, 0.14)'
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    html { scroll-behavior: smooth; }
+    body {
+      background:
+        radial-gradient(circle at 12% 16%, rgba(233, 129, 69, .10), transparent 28%),
+        radial-gradient(circle at 88% 8%, rgba(138, 167, 199, .14), transparent 30%),
+        radial-gradient(circle at 70% 88%, rgba(143, 169, 150, .14), transparent 28%),
+        #fbfaf7;
+    }
+    .page { display: none; animation: pageIn .45s ease both; }
+    .page.active { display: block; }
+    @keyframes pageIn {
+      from { opacity: 0; transform: translateY(18px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .sketch {
+      position: relative;
+      border: 1px solid rgba(31, 41, 51, .10);
+    }
+    .sketch::after {
+      content: '';
+      position: absolute;
+      inset: 8px -8px -8px 8px;
+      border: 1px dashed rgba(233, 129, 69, .32);
+      border-radius: inherit;
+      pointer-events: none;
+      z-index: -1;
+    }
+    .reveal {
+      opacity: 0;
+      transform: translateY(22px);
+      transition: opacity .6s ease, transform .6s ease;
+    }
+    .reveal.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    .glass {
+      background: rgba(255, 255, 255, .76);
+      backdrop-filter: blur(18px);
+    }
+    .modal {
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity .25s ease;
+    }
+    .modal.show {
+      opacity: 1;
+      pointer-events: auto;
+    }
+    .editable[contenteditable="true"] {
+      outline: 2px solid transparent;
+      outline-offset: 6px;
+    }
+    .editable[contenteditable="true"]:focus {
+      outline-color: rgba(233, 129, 69, .35);
+    }
+    .editable[contenteditable="true"]:hover {
+      outline-color: rgba(233, 129, 69, .18);
+    }
+    .home-visual {
+      min-height: calc(100vh - 5rem);
+      background:
+        radial-gradient(circle at 12% 14%, rgba(246, 178, 188, .34), transparent 25%),
+        radial-gradient(circle at 52% 4%, rgba(255, 245, 185, .35), transparent 28%),
+        radial-gradient(circle at 86% 20%, rgba(226, 239, 217, .48), transparent 30%),
+        linear-gradient(120deg, rgba(255,255,255,.72), rgba(255,250,247,.58));
+      overflow: hidden;
+    }
+    .hero-name {
+      text-shadow: 0 12px 30px rgba(224, 105, 133, .16);
+    }
+    .floating-cube {
+      background: rgba(247, 151, 172, .56);
+      filter: blur(10px);
+      box-shadow: 0 22px 60px rgba(232, 121, 149, .32);
+      animation: cubeFloat 5.2s ease-in-out infinite;
+      transform-style: preserve-3d;
+      cursor: pointer;
+    }
+    .floating-cube:hover {
+      filter: blur(8px);
+      animation: cubeSpin .8s ease both;
+    }
+    .hero-gif-wrap {
+      background:
+        radial-gradient(circle at 50% 45%, rgba(255, 255, 255, .96), rgba(255, 255, 255, .62) 50%, transparent 73%),
+        radial-gradient(circle at 50% 78%, rgba(238, 135, 155, .15), transparent 58%);
+      cursor: pointer;
+    }
+    .hero-gif-frame {
+      filter: drop-shadow(0 22px 42px rgba(48, 56, 82, .14));
+      transition: transform .28s ease, filter .28s ease;
+      transform: translateZ(0);
+    }
+    .hero-gif-wrap:hover .hero-gif-frame {
+      transform: translateY(-5px) translateZ(0);
+      filter: drop-shadow(0 28px 54px rgba(48, 56, 82, .18));
+    }
+    .hero-gif-poster,
+    .hero-gif-animated {
+      image-rendering: auto;
+      transform: translateZ(0);
+      transition: opacity .18s ease, filter .28s ease;
+    }
+    .hero-gif-poster {
+      filter: contrast(1.04) saturate(1.04);
+    }
+    .hero-gif-animated {
+      opacity: 0;
+      filter: contrast(1.04) saturate(1.02) brightness(1.02);
+    }
+    .hero-gif-wrap:hover .hero-gif-poster,
+    .hero-gif-wrap.is-playing .hero-gif-poster {
+      opacity: 0;
+    }
+    .hero-gif-wrap:hover .hero-gif-animated,
+    .hero-gif-wrap.is-playing .hero-gif-animated {
+      opacity: 1;
+    }
+    .floating-cube:nth-child(2) { animation-delay: -1.7s; }
+    .floating-cube:nth-child(3) { animation-delay: -3.1s; }
+    .floating-cube:nth-child(4) { animation-delay: -2.4s; }
+    @keyframes cubeFloat {
+      0%, 100% { transform: translateY(0) rotate(-10deg); }
+      50% { transform: translateY(-18px) rotate(8deg); }
+    }
+    @keyframes cubeSpin {
+      from { transform: rotate(0deg) rotateY(0deg) scale(1); }
+      to { transform: rotate(360deg) rotateY(360deg) scale(1.12); }
+    }
+    @media (max-width: 768px) {
+      .home-visual { min-height: auto; }
+    }
+  </style>
+</head>
+<body class="min-h-screen font-sans text-ink antialiased">
+  <header class="fixed left-0 right-0 top-0 z-40 border-b border-line/70 glass">
+    <div class="mx-auto flex max-w-7xl items-center justify-between px-4 py-3 md:px-8">
+      <button class="text-left" data-go="home" aria-label="返回首页">
+        <p class="text-sm font-semibold tracking-wide">2026年中总结-郭路平</p>
+        <p class="text-xs text-muted">Illustration Portfolio</p>
+      </button>
+      <nav class="hidden items-center gap-2 text-sm text-muted md:flex">
+        <div role="button" tabindex="0" class="rounded-full px-4 py-2 transition hover:bg-white hover:text-ink" data-go="works">作品展示</div>
+        <div role="button" tabindex="0" class="rounded-full px-4 py-2 transition hover:bg-white hover:text-ink" data-go="growth"><span class="editable" data-key="nav_growth">提升与总结</span></div>
+        <div role="button" tabindex="0" class="rounded-full px-4 py-2 transition hover:bg-white hover:text-ink" data-go="challenge"><span class="editable" data-key="nav_challenge">挑战与思考</span></div>
+        <div role="button" tabindex="0" class="rounded-full px-4 py-2 transition hover:bg-white hover:text-ink" data-go="future"><span class="editable" data-key="nav_future">回顾与展望</span></div>
+      </nav>
+      <div class="flex items-center gap-2">
+        <span id="editBadge" class="hidden rounded-full bg-accent/10 px-3 py-1 text-xs font-medium text-accent">编辑中</span>
+        <button id="editBtn" class="hidden rounded-full border border-line bg-white px-4 py-2 text-sm font-medium shadow-sm transition hover:-translate-y-0.5 hover:shadow-soft">进入编辑</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="pt-20">
+    <section id="page-home" class="page active">
+      <div class="home-visual relative mx-auto grid max-w-7xl items-start gap-10 px-4 pb-12 pt-4 md:grid-cols-[1.05fr_.95fr] md:px-8 md:pb-16 md:pt-8">
+        <div class="absolute inset-0">
+          <div class="floating-cube absolute left-[7%] top-[18%] h-14 w-14 rounded-2xl"></div>
+          <div class="floating-cube absolute bottom-[12%] left-[38%] h-12 w-12 rounded-2xl"></div>
+          <div class="floating-cube absolute right-[7%] top-[18%] h-14 w-14 rounded-2xl"></div>
+          <div class="floating-cube absolute right-[11%] top-[38%] h-24 w-24 rounded-[1.7rem]"></div>
+          <div class="floating-cube absolute bottom-[20%] right-[31%] h-16 w-16 rounded-2xl"></div>
+          <div class="floating-cube absolute left-[20%] bottom-[30%] h-10 w-10 rounded-xl"></div>
+        </div>
+
+        <div class="relative z-10 flex flex-col items-center pt-2 text-center md:items-start md:pt-4 md:text-left">
+          <div class="reveal">
+            <h1 class="editable hero-name inline-flex flex-col items-end text-right font-black leading-none" data-key="home_title_reference">
+              <span class="flex items-center justify-end">
+                <span class="text-[clamp(4.2rem,10vw,8.5rem)] tracking-[-0.09em] text-[#ee879b]">2026</span>
+                <span class="ml-3 whitespace-nowrap bg-[#ee879b] px-4 py-2 text-[clamp(2.1rem,5vw,4.4rem)] tracking-[-0.08em] text-white md:px-6 md:py-3">年中总结</span>
+              </span>
+              <span class="mt-3 pr-2 text-[clamp(2.4rem,5vw,4.4rem)] tracking-[-0.06em] text-[#303852] md:mt-5 md:pr-4">郭路平</span>
+            </h1>
+          </div>
+          <div id="heroGifWrap" tabindex="0" class="hero-gif-wrap reveal relative mt-5 flex w-full max-w-[15rem] justify-center rounded-full px-5 py-3 md:mt-7" data-poster="backend/images/hero-hover-poster.png" data-gif="backend/images/hero-hover.gif" title="鼠标悬停播放动画">
+            <div class="absolute inset-x-8 bottom-4 h-12 rounded-full bg-[#ee879b]/12 blur-2xl"></div>
+            <div class="hero-gif-frame relative z-10 aspect-square w-full max-w-[15rem] overflow-hidden rounded-full bg-white">
+              <img src="backend/images/hero-hover-poster.png" alt="人物造型" class="hero-gif-poster absolute inset-0 h-full w-full object-contain">
+              <img id="heroGifAnimated" alt="人物动画" class="hero-gif-animated absolute inset-0 h-full w-full object-contain" data-src="backend/images/hero-hover.gif">
+            </div>
+          </div>
+        </div>
+
+        <div class="relative z-10 grid grid-cols-2 gap-4 md:gap-5">
+          <div role="button" tabindex="0" data-go="works" class="reveal group col-span-1 rounded-[1.8rem] border border-white/80 bg-white/82 p-6 text-left shadow-soft backdrop-blur transition duration-300 hover:-translate-y-2 hover:scale-[1.02] hover:shadow-lift">
+            <span class="text-xs font-semibold text-[#d8a1a9]">01</span>
+            <h2 class="mt-8 text-2xl font-bold tracking-tight">作品展示</h2>
+          </div>
+          <div role="button" tabindex="0" data-go="growth" class="reveal group col-span-1 mt-10 rounded-[1.8rem] border border-white/80 bg-white/82 p-6 text-left shadow-soft backdrop-blur transition duration-300 hover:-translate-y-2 hover:scale-[1.02] hover:shadow-lift">
+            <span class="text-xs font-semibold text-[#d8a1a9]">02</span>
+            <h2 class="mt-8 text-2xl font-bold tracking-tight" data-key="home_growth_title">提升与总结</h2>
+            <p class="mt-2 text-sm text-muted">能力成长与创作经验</p>
+          </div>
+          <div role="button" tabindex="0" data-go="challenge" class="reveal group col-span-1 -mt-4 rounded-[1.8rem] border border-white/80 bg-white/82 p-6 text-left shadow-soft backdrop-blur transition duration-300 hover:-translate-y-2 hover:scale-[1.02] hover:shadow-lift">
+            <span class="text-xs font-semibold text-[#d8a1a9]">03</span>
+            <h2 class="mt-8 text-2xl font-bold tracking-tight" data-key="home_challenge_title">挑战与思考</h2>
+            <p class="mt-2 text-sm text-muted">问题复盘与改进路径</p>
+          </div>
+          <div role="button" tabindex="0" data-go="future" class="reveal group col-span-1 mt-6 rounded-[1.8rem] border border-white/80 bg-white/82 p-6 text-left shadow-soft backdrop-blur transition duration-300 hover:-translate-y-2 hover:scale-[1.02] hover:shadow-lift">
+            <span class="text-xs font-semibold text-[#d8a1a9]">04</span>
+            <h2 class="mt-8 text-2xl font-bold tracking-tight" data-key="home_future_title">回顾与展望</h2>
+            <p class="mt-2 text-sm text-muted">目标回顾与未来计划</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="page-works" class="page">
+      <div class="mx-auto max-w-7xl px-4 py-10 md:px-8">
+        <div class="reveal mb-10 flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
+          <div>
+            <button data-go="home" class="mb-5 text-sm font-medium text-muted transition hover:text-ink">← 返回首页</button>
+            <h2 class="text-4xl font-semibold tracking-[-0.04em]">作品展示</h2>
+            <p class="mt-3 text-muted">按 12月、1月、2月、3月、4月、5月排列，点击月份进入图片展示页。</p>
+          </div>
+        </div>
+        <div id="monthGrid" class="grid gap-5 sm:grid-cols-2 lg:grid-cols-3"></div>
+      </div>
+    </section>
+
+    <section id="page-gallery" class="page">
+      <div class="min-h-screen px-4 py-6 md:px-8">
+        <div class="sticky top-[4.25rem] z-30 -mx-4 mb-6 border-b border-line/70 glass px-4 py-4 md:-mx-8 md:px-8">
+          <div class="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-4">
+            <div class="flex items-center gap-4">
+              <button data-go="works" class="rounded-full border border-line bg-white px-4 py-2 text-sm font-medium shadow-sm transition hover:-translate-y-0.5">← 返回</button>
+              <div>
+                <h2 id="galleryTitle" class="text-2xl font-semibold tracking-tight">12月作品</h2>
+                <p id="galleryMeta" class="text-sm text-muted">下滑浏览本月全部作品 · 支持任意数量上传</p>
+              </div>
+            </div>
+            <div class="flex items-center gap-2">
+              <button id="viewAllBtn" class="hidden h-11 w-11 items-center justify-center rounded-full border border-line bg-white text-ink shadow-sm transition hover:-translate-y-0.5 hover:shadow-soft" aria-label="浏览本月全部图片" title="浏览本月全部图片">
+                <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                  <path d="M4 4h7v7H4V4Zm9 0h7v7h-7V4ZM4 13h7v7H4v-7Zm9 0h7v7h-7v-7Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/>
+                </svg>
+              </button>
+              <button id="uploadBtn" class="hidden rounded-full bg-ink px-5 py-3 text-sm font-semibold text-white shadow-soft transition hover:-translate-y-0.5 hover:shadow-lift">上传图片</button>
+            </div>
+          </div>
+        </div>
+        <div id="galleryGrid" class="mx-auto grid max-w-7xl gap-7 sm:grid-cols-2 xl:grid-cols-3"></div>
+        <div id="pager" class="mx-auto mt-10 flex max-w-7xl items-center justify-center gap-3"></div>
+      </div>
+    </section>
+
+    <section id="page-growth" class="page">
+      <article class="mx-auto max-w-4xl px-4 py-12 md:px-8">
+        <button data-go="home" class="mb-8 text-sm font-medium text-muted transition hover:text-ink">← 返回首页</button>
+        <div class="sketch reveal rounded-[2rem] bg-white p-8 shadow-soft md:p-12">
+          <p class="text-sm font-semibold text-accent">Growth Summary</p>
+          <h2 class="mt-3 text-4xl font-semibold tracking-[-0.04em]">能力提升与创作经验总结</h2>
+          <div class="editable mt-8 space-y-5 text-lg leading-9 text-ink/80" data-key="growth_text">
+            <p><strong>线条与造型：</strong>持续练习角色结构、画面节奏与手绘线条，强化简洁但有温度的表达方式。</p>
+            <p><strong>色彩与氛围：</strong>尝试低饱和配色、留白与柔和阴影，让作品更适合线上作品集展示。</p>
+            <p><strong>创作流程：</strong>从灵感收集、草图推演、成稿整理到复盘归档，建立更稳定的创作节奏。</p>
+          </div>
+        </div>
+      </article>
+    </section>
+
+    <section id="page-challenge" class="page">
+      <article class="mx-auto max-w-4xl px-4 py-12 md:px-8">
+        <button data-go="home" class="mb-8 text-sm font-medium text-muted transition hover:text-ink">← 返回首页</button>
+        <div class="sketch reveal rounded-[2rem] bg-white p-8 shadow-soft md:p-12">
+          <p class="text-sm font-semibold text-sky">Reflection</p>
+          <h2 class="mt-3 text-4xl font-semibold tracking-[-0.04em]">挑战与改进思考</h2>
+          <div class="editable mt-8 space-y-5 text-lg leading-9 text-ink/80" data-key="challenge_text">
+            <p><strong>当前挑战：</strong>部分作品细节层级不足，系列化叙事还可以更统一，创作效率也需要继续提升。</p>
+            <p><strong>改进思路：</strong>建立素材库、参考库与月度复盘机制，固定练习构图、动态与配色专题。</p>
+            <p><strong>下一步行动：</strong>每月整理作品卡片，记录创作目的、过程问题与修改方向。</p>
+          </div>
+        </div>
+      </article>
+    </section>
+
+    <section id="page-future" class="page">
+      <article class="mx-auto max-w-5xl px-4 py-12 md:px-8">
+        <button data-go="home" class="mb-8 text-sm font-medium text-muted transition hover:text-ink">← 返回首页</button>
+        <div class="grid gap-6 md:grid-cols-2">
+          <div class="sketch reveal rounded-[2rem] bg-white p-8 shadow-soft">
+            <p class="text-sm font-semibold text-sage">Review</p>
+            <h2 class="mt-3 text-3xl font-semibold tracking-[-0.03em]">目标回顾</h2>
+            <div class="editable mt-6 text-lg leading-9 text-ink/80" data-key="review_text">
+              <p>完成阶段作品整理，逐步形成清晰的手绘视觉语言，并积累可持续更新的个人作品集结构。</p>
+            </div>
+          </div>
+          <div class="sketch reveal rounded-[2rem] bg-white p-8 shadow-soft">
+            <p class="text-sm font-semibold text-accent">Next</p>
+            <h2 class="mt-3 text-3xl font-semibold tracking-[-0.03em]">未来展望</h2>
+            <div class="editable mt-6 text-lg leading-9 text-ink/80" data-key="future_text">
+              <p>继续拓展原创角色、系列插画和商业适配能力，让作品集更完整、更有辨识度。</p>
+            </div>
+          </div>
+        </div>
+      </article>
+    </section>
+  </main>
+
+  <div id="previewModal" class="modal fixed inset-0 z-50 flex items-center justify-center bg-ink/85 p-4">
+    <button id="closePreview" class="absolute right-5 top-5 rounded-full bg-white/90 px-4 py-2 text-sm font-medium">关闭</button>
+    <div class="grid max-h-[90vh] w-full max-w-[96vw] overflow-hidden rounded-[2rem] bg-white shadow-lift md:grid-cols-[minmax(0,1fr)_22rem]">
+      <div class="flex max-h-[90vh] items-center justify-center overflow-auto bg-black/5 p-4">
+        <img id="previewImg" class="h-auto w-auto max-h-[84vh] max-w-full rounded-2xl object-contain" alt="">
+      </div>
+      <div class="overflow-y-auto p-7">
+        <p id="previewMonth" class="text-sm font-semibold text-accent"></p>
+        <h3 id="previewTitle" class="mt-2 text-3xl font-semibold tracking-tight"></h3>
+        <p id="previewNote" class="mt-5 whitespace-pre-line text-base leading-8 text-muted"></p>
+      </div>
+    </div>
+  </div>
+
+  <div id="allImagesModal" class="modal fixed inset-0 z-40 overflow-y-auto bg-ink/85 p-4 md:p-8">
+    <div class="mx-auto max-w-7xl">
+      <div class="sticky top-0 z-10 mb-5 flex items-center justify-between rounded-full bg-white/92 px-5 py-3 shadow-soft backdrop-blur">
+        <div>
+          <h3 id="allImagesTitle" class="text-lg font-semibold">本月全部图片</h3>
+          <p id="allImagesMeta" class="text-xs text-muted">点击图片可预览大图</p>
+        </div>
+        <button id="closeAllImages" class="rounded-full bg-ink px-4 py-2 text-sm font-medium text-white">关闭</button>
+      </div>
+      <div id="allImagesGrid" class="grid gap-5 sm:grid-cols-2 lg:grid-cols-3 2xl:grid-cols-4"></div>
+    </div>
+  </div>
+
+  <div id="uploadModal" class="modal fixed inset-0 z-50 flex items-center justify-center bg-ink/55 p-4">
+    <div class="w-full max-w-lg rounded-[2rem] bg-white p-7 shadow-lift">
+      <h3 class="text-2xl font-semibold">上传作品</h3>
+      <p class="mt-2 text-sm text-muted">可一次选择多张图片，支持浏览器可预览的所有图片格式。</p>
+      <div class="mt-6 space-y-4">
+        <label class="block text-sm font-medium">作品标题<input id="uploadTitle" class="mt-2 w-full rounded-2xl border border-line px-4 py-3 outline-none focus:border-accent" value="新作"></label>
+        <label class="block text-sm font-medium">文字注释<textarea id="uploadNote" class="mt-2 h-28 w-full resize-none rounded-2xl border border-line px-4 py-3 outline-none focus:border-accent">记录创作灵感、主题或过程说明。</textarea></label>
+        <label class="block text-sm font-medium">选择图片<input id="uploadPicker" type="file" multiple class="mt-2 w-full rounded-2xl border border-line bg-paper px-4 py-3"></label>
+      </div>
+      <div class="mt-6 flex justify-end gap-3">
+        <button id="cancelUpload" class="rounded-full border border-line px-5 py-3 text-sm font-medium">取消</button>
+        <button id="confirmUpload" class="rounded-full bg-ink px-5 py-3 text-sm font-semibold text-white">确认上传</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="pinModal" class="modal fixed inset-0 z-50 flex items-center justify-center bg-ink/55 p-4">
+    <div class="w-full max-w-sm rounded-[2rem] bg-white p-7 shadow-lift">
+      <h3 class="text-2xl font-semibold">编辑权限</h3>
+      <p class="mt-2 text-sm leading-6 text-muted">输入编辑密码后可修改文字与上传作品。分享普通链接时不会显示编辑入口，对方只能浏览。</p>
+      <input id="pinInput" type="password" class="mt-5 w-full rounded-2xl border border-line px-4 py-3 text-center tracking-[.4em] outline-none focus:border-accent" placeholder="••••">
+      <div class="mt-5 flex justify-end gap-3">
+        <button id="cancelPin" class="rounded-full border border-line px-5 py-3 text-sm font-medium">取消</button>
+        <button id="confirmPin" class="rounded-full bg-ink px-5 py-3 text-sm font-semibold text-white">确认</button>
+      </div>
+      <p class="mt-4 text-xs text-muted">Owner 链接需带 <code>?owner=1</code>，密码可在脚本中的 <code>OWNER_PIN</code> 修改。</p>
+    </div>
+  </div>
+
+  <div id="toast" class="pointer-events-none fixed bottom-6 left-1/2 z-[60] -translate-x-1/2 translate-y-8 rounded-full bg-ink px-5 py-3 text-sm font-medium text-white opacity-0 shadow-lift transition"></div>
+
+  <script>
+    const MONTHS = ['12月', '1月', '2月', '3月', '4月', '5月'];
+    const CATEGORIES = ['绘本', '封面', '线图', '海报', '写实'];
+    const OWNER_PIN = '2026';
+    const OWNER_QUERY = 'owner';
+    const DB_NAME = 'glp_illustration_portfolio';
+    const DB_VERSION = 1;
+    const DB_STORE = 'artworks';
+    const STORE_ART = 'glp_behance_artworks_v1';
+    const STORE_TEXT = 'glp_behance_texts_v1';
+    const STORE_EDIT = 'glp_behance_edit_mode';
+    const AUTO_TEXT_SELECTOR = 'h1, h2, h3, h4, p, span';
+
+    const canEdit = new URLSearchParams(window.location.search).get(OWNER_QUERY) === '1';
+    let currentPage = 'home';
+    let currentMonth = '12月';
+    let previewItemId = null;
+    let openUploadAfterPin = false;
+    let pendingDeleteId = null;
+    let pendingCategoryChange = null;
+    let draggedArtworkId = null;
+    let editMode = canEdit && sessionStorage.getItem(STORE_EDIT) === '1';
+    let artDb = null;
+    let artworks = createEmptyArtworkMap();
+    const objectUrls = new Map();
+
+    const $ = selector => document.querySelector(selector);
+    const $$ = selector => Array.from(document.querySelectorAll(selector));
+
+    function loadJson(key, fallback) {
+      try { return JSON.parse(localStorage.getItem(key)) || fallback; }
+      catch { return fallback; }
+    }
+
+    function saveJson(key, value) {
+      localStorage.setItem(key, JSON.stringify(value));
+    }
+
+    function createEmptyArtworkMap() {
+      return MONTHS.reduce((result, month) => {
+        result[month] = [];
+        return result;
+      }, {});
+    }
+
+    function openArtworkDb() {
+      return new Promise((resolve, reject) => {
+        if (!('indexedDB' in window)) {
+          reject(new Error('当前浏览器不支持 IndexedDB'));
+          return;
+        }
+        const request = indexedDB.open(DB_NAME, DB_VERSION);
+        request.onupgradeneeded = () => {
+          const db = request.result;
+          if (!db.objectStoreNames.contains(DB_STORE)) {
+            const store = db.createObjectStore(DB_STORE, { keyPath: 'id' });
+            store.createIndex('month', 'month', { unique: false });
+          }
+        };
+        request.onsuccess = () => resolve(request.result);
+        request.onerror = () => reject(request.error);
+      });
+    }
+
+    function dbTransaction(mode = 'readonly') {
+      if (!artDb) throw new Error('图库数据库未初始化');
+      return artDb.transaction(DB_STORE, mode).objectStore(DB_STORE);
+    }
+
+    function requestToPromise(request) {
+      return new Promise((resolve, reject) => {
+        request.onsuccess = () => resolve(request.result);
+        request.onerror = () => reject(request.error);
+      });
+    }
+
+    async function loadArtworks() {
+      artworks = createEmptyArtworkMap();
+      try {
+        artDb = await openArtworkDb();
+        const stored = await requestToPromise(dbTransaction().getAll());
+        stored
+          .filter(item => MONTHS.includes(item.month))
+          .forEach(item => artworks[item.month].push(normalizeArtwork(item)));
+        normalizeMonthOrders();
+        await migrateLegacyArtworks(stored.length);
+      } catch (error) {
+        console.warn(error);
+        artworks = loadJson(STORE_ART, createEmptyArtworkMap());
+        MONTHS.forEach(month => {
+          if (!Array.isArray(artworks[month])) artworks[month] = [];
+          artworks[month] = artworks[month].map(normalizeArtwork);
+        });
+        normalizeMonthOrders();
+        toast('当前浏览器使用备用存储，图片数量受容量限制');
+      }
+    }
+
+    async function migrateLegacyArtworks(existingCount) {
+      const legacy = loadJson(STORE_ART, {});
+      const hasLegacy = MONTHS.some(month => {
+        const monthNumber = month.replace('月', '');
+        return (Array.isArray(legacy[month]) && legacy[month].length) ||
+          (Array.isArray(loadJson(`works_${monthNumber}`, [])) && loadJson(`works_${monthNumber}`, []).length);
+      });
+      if (existingCount || !hasLegacy) return;
+
+      for (const month of MONTHS) {
+        const monthNumber = month.replace('月', '');
+        const items = [
+          ...(Array.isArray(legacy[month]) ? legacy[month] : []),
+          ...(Array.isArray(loadJson(`works_${monthNumber}`, [])) ? loadJson(`works_${monthNumber}`, []) : [])
+        ];
+        for (const item of items) {
+          const isLegacyString = typeof item === 'string';
+          const normalized = {
+            id: isLegacyString ? `${month}-${Date.now()}-${Math.random()}` : (item.id || `${month}-${Date.now()}-${Math.random()}`),
+            month,
+            title: isLegacyString ? '历史上传作品' : (item.title || '未命名作品'),
+            category: isLegacyString ? '写实' : normalizeCategory(item.category || item.title),
+            note: isLegacyString ? '' : (item.note || ''),
+            src: isLegacyString ? item : item.src,
+            createdAt: isLegacyString ? Date.now() : (item.createdAt || Date.now()),
+            sortOrder: artworks[month].length
+          };
+          if (!normalized.src) continue;
+          artworks[month].push(normalized);
+          await saveArtwork(normalized);
+        }
+      }
+    }
+
+    async function saveArtwork(item) {
+      if (!artDb) {
+        saveJson(STORE_ART, artworks);
+        return;
+      }
+      await requestToPromise(dbTransaction('readwrite').put(serializableArtwork(item)));
+    }
+
+    async function deleteArtwork(id) {
+      const target = artworks[currentMonth].find(item => String(item.id) === String(id));
+      const storageKey = target ? target.id : id;
+      artworks[currentMonth] = artworks[currentMonth].filter(item => String(item.id) !== String(id));
+      if (objectUrls.has(storageKey)) {
+        URL.revokeObjectURL(objectUrls.get(storageKey));
+        objectUrls.delete(storageKey);
+      }
+
+      if (!artDb) {
+        saveJson(STORE_ART, artworks);
+        return;
+      }
+      await requestToPromise(dbTransaction('readwrite').delete(storageKey));
+    }
+
+    function saveArtworksBulk(items) {
+      if (!artDb) {
+        saveJson(STORE_ART, artworks);
+        return Promise.resolve();
+      }
+
+      return new Promise((resolve, reject) => {
+        const transaction = artDb.transaction(DB_STORE, 'readwrite');
+        const store = transaction.objectStore(DB_STORE);
+        items.forEach(item => store.put(serializableArtwork(item)));
+        transaction.oncomplete = resolve;
+        transaction.onerror = () => reject(transaction.error);
+        transaction.onabort = () => reject(transaction.error);
+      });
+    }
+
+    function serializableArtwork(item) {
+      const { previewUrl, ...storedItem } = item;
+      return storedItem;
+    }
+
+    function createId() {
+      return window.crypto?.randomUUID ? window.crypto.randomUUID() : `${Date.now()}-${Math.random()}`;
+    }
+
+    function normalizeCategory(value) {
+      if (value === '其他') return '写实';
+      return CATEGORIES.includes(value) ? value : '写实';
+    }
+
+    function normalizeArtwork(item) {
+      return {
+        ...item,
+        category: normalizeCategory(item.category || item.title),
+        sortOrder: Number.isFinite(item.sortOrder) ? item.sortOrder : null
+      };
+    }
+
+    function categoryRank(category) {
+      const index = CATEGORIES.indexOf(normalizeCategory(category));
+      return index === -1 ? CATEGORIES.length : index;
+    }
+
+    function sortedArtworks(month) {
+      return [...artworks[month]].sort((a, b) => {
+        const hasOrderA = Number.isFinite(a.sortOrder);
+        const hasOrderB = Number.isFinite(b.sortOrder);
+        if (hasOrderA && hasOrderB && a.sortOrder !== b.sortOrder) return a.sortOrder - b.sortOrder;
+        if (hasOrderA && !hasOrderB) return -1;
+        if (!hasOrderA && hasOrderB) return 1;
+        const categoryDiff = categoryRank(a.category) - categoryRank(b.category);
+        if (categoryDiff) return categoryDiff;
+        return (b.createdAt || 0) - (a.createdAt || 0);
+      });
+    }
+
+    function normalizeMonthOrders() {
+      MONTHS.forEach(month => {
+        const ordered = sortedArtworks(month);
+        ordered.forEach((item, index) => {
+          item.sortOrder = Number.isFinite(item.sortOrder) ? item.sortOrder : index;
+        });
+      });
+    }
+
+    function categoryOptions(selected) {
+      return CATEGORIES.map(category => `<option value="${category}" ${normalizeCategory(selected) === category ? 'selected' : ''}>${category}</option>`).join('');
+    }
+
+    function getArtworkUrl(item) {
+      if (item.src) return item.src;
+      if (!item.blob) return '';
+      if (!objectUrls.has(item.id)) objectUrls.set(item.id, URL.createObjectURL(item.blob));
+      return objectUrls.get(item.id);
+    }
+
+    function toast(message) {
+      const el = $('#toast');
+      el.textContent = message;
+      el.classList.remove('opacity-0', 'translate-y-8');
+      setTimeout(() => el.classList.add('opacity-0', 'translate-y-8'), 1800);
+    }
+
+    function showPage(name) {
+      currentPage = name;
+      $$('.page').forEach(page => page.classList.remove('active'));
+      $(`#page-${name}`).classList.add('active');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      updateUploadButton();
+      observeReveals();
+    }
+
+    function observeReveals() {
+      requestAnimationFrame(() => {
+        $$('.reveal').forEach(el => revealObserver.observe(el));
+      });
+    }
+
+    function monthSlug(month) {
+      return month.replace('月', '');
+    }
+
+    function monthFromHash() {
+      const match = decodeURIComponent(window.location.hash).match(/^#month-(12|1|2|3|4|5)$/);
+      if (!match) return null;
+      const month = `${match[1]}月`;
+      return MONTHS.includes(month) ? month : null;
+    }
+
+    const revealObserver = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) entry.target.classList.add('show');
+      });
+    }, { threshold: 0.16 });
+
+    function renderMonths() {
+      $('#monthGrid').innerHTML = MONTHS.map(month => `
+        <button class="sketch reveal group rounded-[2rem] bg-white p-7 text-left shadow-soft transition duration-300 hover:-translate-y-2 hover:scale-[1.01] hover:shadow-lift" data-month="${month}">
+          <span class="text-xs font-semibold text-accent">MONTH ${monthSlug(month).padStart(2, '0')}</span>
+          <div class="mt-12 flex items-end justify-between">
+            <div>
+              <h3 class="text-4xl font-semibold tracking-tight">${month}</h3>
+              <p class="mt-2 text-sm text-muted">${artworks[month].length} 张作品</p>
+            </div>
+            <span class="rounded-full bg-paper px-4 py-2 text-sm text-muted transition group-hover:bg-accent group-hover:text-white">进入</span>
+          </div>
+        </button>
+      `).join('');
+      $$('[data-month]').forEach(btn => btn.addEventListener('click', () => openMonth(btn.dataset.month)));
+      observeReveals();
+    }
+
+    function openMonth(month) {
+      currentMonth = month;
+      renderGallery();
+      showPage('gallery');
+      history.replaceState(null, '', `${window.location.pathname}${window.location.search}#month-${monthSlug(month)}`);
+    }
+
+    function renderGallery() {
+      const items = sortedArtworks(currentMonth);
+
+      $('#galleryTitle').textContent = `${currentMonth}作品`;
+      $('#galleryMeta').textContent = `${items.length} 张作品 · 下滑浏览全部图片`;
+
+      if (!items.length) {
+        $('#galleryGrid').innerHTML = `
+          <div class="col-span-full flex min-h-[50vh] items-center justify-center rounded-[2rem] border border-dashed border-line bg-white/70 text-center">
+            <div>
+              <p class="text-4xl">🖼️</p>
+              <p class="mt-4 text-lg font-medium">当前月份暂无作品</p>
+              <p class="mt-2 text-sm text-muted">${editMode ? '点击右上角上传图片开始整理作品。' : '浏览模式下仅展示已发布作品。'}</p>
+            </div>
+          </div>`;
+      } else {
+        $('#galleryGrid').innerHTML = items.map(item => `
+          <article class="group relative overflow-hidden rounded-[2rem] bg-white shadow-soft transition duration-300 hover:-translate-y-2 hover:scale-[1.015] hover:shadow-lift" ${editMode ? 'draggable="true"' : ''} data-art-id="${escapeHtml(item.id)}">
+            ${editMode ? `<button class="absolute right-4 top-4 z-10 flex h-9 w-9 items-center justify-center rounded-full bg-red-500 text-xl font-semibold leading-none text-white opacity-100 shadow-soft transition hover:-translate-y-0.5 hover:scale-110 hover:bg-red-600 md:opacity-0 md:group-hover:opacity-100" data-delete="${escapeHtml(item.id)}" aria-label="删除本张图片">×</button>` : ''}
+            <button class="block w-full text-left" data-preview="${item.id}">
+              <div class="aspect-[4/3] overflow-hidden bg-line/40">
+                <img src="${escapeHtml(getArtworkUrl(item))}" alt="${escapeHtml(item.title)}" class="h-full w-full object-cover transition duration-500 group-hover:scale-110" onerror="this.replaceWith(Object.assign(document.createElement('div'), { className: 'flex h-full w-full items-center justify-center bg-paper p-6 text-center text-sm text-muted', textContent: '该图片已保存，但当前浏览器暂不支持预览此格式' }))">
+              </div>
+            </button>
+              <div class="p-5">
+                <div class="flex items-center justify-between gap-3">
+                  ${editMode ? `<label class="relative inline-flex shrink-0 items-center">
+                    <span class="sr-only">选择作品类型</span>
+                    <select class="h-8 min-w-[5.25rem] appearance-none rounded-full border border-line/70 bg-paper/80 py-1 pl-3 pr-7 text-xs font-semibold tracking-wide text-ink shadow-sm outline-none transition hover:border-accent hover:bg-white focus:border-accent focus:bg-white focus:ring-2 focus:ring-accent/20" data-card-category="${escapeHtml(item.id)}" data-current-category="${escapeHtml(normalizeCategory(item.category))}">
+                      ${categoryOptions(item.category)}
+                    </select>
+                    <svg class="pointer-events-none absolute right-2.5 h-3 w-3 text-muted" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                      <path d="M4 6l4 4 4-4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                  </label>` : `<span class="rounded-full border border-line/60 bg-paper/80 px-3 py-1.5 text-xs font-semibold text-ink">${escapeHtml(normalizeCategory(item.category))}</span>`}
+                  <span class="rounded-full bg-paper px-3 py-1 text-xs text-muted">${currentMonth}</span>
+                </div>
+              </div>
+          </article>
+        `).join('');
+      }
+
+      $$('[data-preview]').forEach(btn => btn.addEventListener('click', () => openPreview(btn.dataset.preview)));
+      $$('[data-card-category]').forEach(select => {
+        select.addEventListener('click', event => event.stopPropagation());
+        select.addEventListener('focus', () => {
+          if (!editMode) enableEditMode();
+        });
+        select.addEventListener('change', () => saveCardCategory(select.dataset.cardCategory, select.value, select));
+      });
+      $$('[data-delete]').forEach(btn => btn.addEventListener('click', async event => {
+        event.stopPropagation();
+        await requestDeleteArtwork(btn.dataset.delete);
+      }));
+      if (editMode) attachDragSorting();
+      $('#pager').innerHTML = '';
+      updateUploadButton();
+    }
+
+    function attachDragSorting() {
+      $$('[data-art-id]').forEach(card => {
+        card.addEventListener('dragstart', event => {
+          draggedArtworkId = card.dataset.artId;
+          event.dataTransfer.effectAllowed = 'move';
+          event.dataTransfer.setData('text/plain', draggedArtworkId);
+          card.classList.add('opacity-50', 'scale-[.98]');
+        });
+        card.addEventListener('dragover', event => {
+          event.preventDefault();
+          if (!draggedArtworkId || draggedArtworkId === card.dataset.artId) return;
+          card.classList.add('ring-2', 'ring-accent/40');
+        });
+        card.addEventListener('dragleave', () => {
+          card.classList.remove('ring-2', 'ring-accent/40');
+        });
+        card.addEventListener('drop', async event => {
+          event.preventDefault();
+          card.classList.remove('ring-2', 'ring-accent/40');
+          const fromId = draggedArtworkId || event.dataTransfer.getData('text/plain');
+          const toId = card.dataset.artId;
+          if (!fromId || !toId || fromId === toId) return;
+          await moveArtwork(fromId, toId);
+        });
+        card.addEventListener('dragend', () => {
+          draggedArtworkId = null;
+          card.classList.remove('opacity-50', 'scale-[.98]');
+          $$('[data-art-id]').forEach(item => item.classList.remove('ring-2', 'ring-accent/40'));
+        });
+      });
+    }
+
+    async function moveArtwork(fromId, toId) {
+      const ordered = sortedArtworks(currentMonth);
+      const fromIndex = ordered.findIndex(item => String(item.id) === String(fromId));
+      const toIndex = ordered.findIndex(item => String(item.id) === String(toId));
+      if (fromIndex === -1 || toIndex === -1) return;
+
+      const [moved] = ordered.splice(fromIndex, 1);
+      ordered.splice(toIndex, 0, moved);
+      ordered.forEach((item, index) => { item.sortOrder = index; });
+      artworks[currentMonth] = ordered;
+      await saveArtworksBulk(ordered);
+      renderGallery();
+      if ($('#allImagesModal').classList.contains('show')) renderAllImages();
+      toast('图片顺序已更新');
+    }
+
+    async function saveCardTitle(id, value) {
+      if (!editMode) return;
+      const item = artworks[currentMonth].find(art => String(art.id) === String(id));
+      if (!item) return;
+      const nextTitle = value.trim() || '未命名作品';
+      if (item.title === nextTitle) return;
+      item.title = nextTitle;
+      await saveArtwork(item);
+      renderMonths();
+      if ($('#allImagesModal').classList.contains('show')) renderAllImages();
+      toast('作品标题已保存');
+    }
+
+    async function saveCardCategory(id, value, select) {
+      const nextCategory = normalizeCategory(value);
+      if (!editMode) {
+        if (!canEdit) return;
+        pendingCategoryChange = { id, category: nextCategory };
+        if (select) select.value = select.dataset.currentCategory;
+        $('#pinModal').classList.add('show');
+        setTimeout(() => $('#pinInput').focus(), 50);
+        return;
+      }
+
+      const item = artworks[currentMonth].find(art => String(art.id) === String(id));
+      if (!item) return;
+      if (normalizeCategory(item.category) === nextCategory) return;
+      item.category = nextCategory;
+      await saveArtwork(item);
+      renderGallery();
+      if ($('#allImagesModal').classList.contains('show')) renderAllImages();
+      toast(`已设为${nextCategory}`);
+    }
+
+    function renderAllImages() {
+      const items = sortedArtworks(currentMonth);
+      $('#allImagesTitle').textContent = `${currentMonth}全部作品`;
+      $('#allImagesMeta').textContent = `${items.length} 张图片 · 点击图片可预览大图`;
+      $('#allImagesGrid').innerHTML = items.length ? items.map(item => `
+        <button class="group overflow-hidden rounded-[1.5rem] bg-white shadow-soft transition hover:-translate-y-1 hover:shadow-lift" data-all-preview="${escapeHtml(item.id)}" aria-label="预览图片">
+          <div class="flex min-h-64 items-center justify-center bg-line/30 p-3">
+            <img src="${escapeHtml(getArtworkUrl(item))}" alt="${escapeHtml(item.title)}" class="max-h-[70vh] w-full rounded-xl object-contain transition duration-500 group-hover:scale-[1.03]" onerror="this.replaceWith(Object.assign(document.createElement('div'), { className: 'flex h-64 w-full items-center justify-center bg-paper p-6 text-center text-sm text-muted', textContent: '该图片已保存，但当前浏览器暂不支持预览此格式' }))">
+          </div>
+        </button>
+      `).join('') : `
+        <div class="col-span-full flex min-h-[50vh] items-center justify-center rounded-[2rem] border border-dashed border-white/40 bg-white/12 text-center text-white">
+          <div>
+            <p class="text-4xl">🖼️</p>
+            <p class="mt-4 text-lg font-medium">本月暂无图片</p>
+          </div>
+        </div>
+      `;
+      $$('[data-all-preview]').forEach(btn => btn.addEventListener('click', () => openPreview(btn.dataset.allPreview)));
+    }
+
+    function openAllImages() {
+      renderAllImages();
+      $('#allImagesModal').classList.add('show');
+      document.body.classList.add('overflow-hidden');
+    }
+
+    function closeAllImages() {
+      $('#allImagesModal').classList.remove('show');
+      if (!$('#previewModal').classList.contains('show')) document.body.classList.remove('overflow-hidden');
+    }
+
+    async function requestDeleteArtwork(id) {
+      if (!editMode) {
+        if (!canEdit) return;
+        pendingDeleteId = id;
+        $('#pinModal').classList.add('show');
+        setTimeout(() => $('#pinInput').focus(), 50);
+        return;
+      }
+      if (!confirm('确认删除这张作品吗？')) return;
+      await deleteArtwork(id);
+      pendingDeleteId = null;
+      renderMonths();
+      renderGallery();
+      if ($('#allImagesModal').classList.contains('show')) renderAllImages();
+      toast('作品已删除');
+    }
+
+    function openPreview(id) {
+      const item = artworks[currentMonth].find(art => String(art.id) === String(id));
+      if (!item) return;
+      previewItemId = item.id;
+      $('#previewImg').src = getArtworkUrl(item);
+      $('#previewTitle').textContent = item.title;
+      $('#previewMonth').textContent = currentMonth;
+      $('#previewNote').textContent = item.note || '暂无文字注释。';
+      $('#previewModal').classList.add('show');
+      document.body.classList.add('overflow-hidden');
+      updatePreviewEditState();
+    }
+
+    function closePreview() {
+      $('#previewModal').classList.remove('show');
+      if (!$('#allImagesModal').classList.contains('show')) document.body.classList.remove('overflow-hidden');
+      previewItemId = null;
+    }
+
+    function updatePreviewEditState() {
+      const editable = editMode && $('#previewModal').classList.contains('show');
+      $('#previewTitle').setAttribute('contenteditable', editable ? 'true' : 'false');
+      $('#previewNote').setAttribute('contenteditable', editable ? 'true' : 'false');
+    }
+
+    function escapeHtml(value) {
+      const div = document.createElement('div');
+      div.textContent = value || '';
+      return div.innerHTML;
+    }
+
+    function updateEditMode() {
+      if (!canEdit) {
+        editMode = false;
+        sessionStorage.removeItem(STORE_EDIT);
+        $('#editBtn').classList.add('hidden');
+        $('#editBadge').classList.add('hidden');
+      } else {
+        $('#editBtn').classList.remove('hidden');
+        $('#editBadge').classList.toggle('hidden', !editMode);
+      }
+      $('#editBtn').textContent = editMode ? '退出编辑' : '进入编辑';
+      updateUploadButton();
+      $$('.editable').forEach(el => {
+        if (editMode) el.setAttribute('contenteditable', 'true');
+        else el.removeAttribute('contenteditable');
+      });
+      if (currentPage === 'gallery') renderGallery();
+      updatePreviewEditState();
+    }
+
+    function updateUploadButton() {
+      $('#uploadBtn').classList.toggle('hidden', currentPage !== 'gallery' || !editMode);
+      $('#viewAllBtn').classList.toggle('hidden', currentPage !== 'gallery');
+      $('#viewAllBtn').classList.toggle('flex', currentPage === 'gallery');
+    }
+
+    function enableEditMode() {
+      if (!canEdit) return false;
+      editMode = true;
+      sessionStorage.setItem(STORE_EDIT, '1');
+      updateEditMode();
+      return true;
+    }
+
+    function prepareEditableTexts() {
+      const saved = loadJson(STORE_TEXT, {});
+      let autoIndex = 0;
+      $$(AUTO_TEXT_SELECTOR).forEach(el => {
+        if (el.id === 'toast' || el.closest('#galleryGrid, #allImagesGrid, #monthGrid, svg')) return;
+        if (el.closest('.editable') && !el.classList.contains('editable')) return;
+        if (el.querySelector('input, textarea, select, svg')) return;
+        if (!el.textContent.trim()) return;
+
+        if (!el.dataset.key) el.dataset.key = `auto_text_${autoIndex}`;
+        autoIndex++;
+        el.classList.add('editable');
+        if (saved[el.dataset.key]) el.innerHTML = saved[el.dataset.key];
+      });
+    }
+
+    function loadTexts() {
+      const saved = loadJson(STORE_TEXT, {});
+      $$('.editable').forEach(el => {
+        const key = el.dataset.key;
+        if (!key) return;
+        if (saved[key]) el.innerHTML = saved[key];
+        if (el.dataset.textBound === 'true') return;
+        el.dataset.textBound = 'true';
+        el.addEventListener('blur', () => {
+          if (!editMode) return;
+          const all = loadJson(STORE_TEXT, {});
+          all[key] = el.innerHTML;
+          saveJson(STORE_TEXT, all);
+          toast('文字已保存');
+        });
+      });
+    }
+
+    function setUploadBusy(isBusy, message = '确认上传') {
+      $('#confirmUpload').disabled = isBusy;
+      $('#confirmUpload').textContent = message;
+      $('#confirmUpload').classList.toggle('opacity-60', isBusy);
+      $('#confirmUpload').classList.toggle('cursor-wait', isBusy);
+    }
+
+    function setupHeroGif() {
+      const wrap = $('#heroGifWrap');
+      const animated = $('#heroGifAnimated');
+      if (!wrap || !animated) return;
+      const gifSrc = animated.dataset.src;
+
+      function start() {
+        animated.src = `${gifSrc}?t=${Date.now()}`;
+        wrap.classList.add('is-playing');
+      }
+
+      function stop() {
+        wrap.classList.remove('is-playing');
+        animated.removeAttribute('src');
+      }
+
+      wrap.addEventListener('mouseenter', start);
+      wrap.addEventListener('mouseleave', stop);
+      wrap.addEventListener('focus', start);
+      wrap.addEventListener('blur', stop);
+    }
+
+    async function uploadSelectedFiles() {
+      if (!editMode) return;
+      const files = Array.from($('#uploadPicker').files || []);
+      if (!files.length) {
+        toast('请选择图片文件');
+        return;
+      }
+      setUploadBusy(true, `上传中 0/${files.length}`);
+      const title = $('#uploadTitle').value.trim() || '新作';
+      const note = $('#uploadNote').value.trim();
+      try {
+        const firstOrder = Math.min(0, ...artworks[currentMonth].map(item => Number.isFinite(item.sortOrder) ? item.sortOrder : 0));
+        const newItems = files.map((file, index) => ({
+          id: createId(),
+          month: currentMonth,
+          title: files.length > 1 ? `${title} ${index + 1}` : title,
+          category: '写实',
+          note,
+          blob: file,
+          createdAt: Date.now() - index,
+          sortOrder: firstOrder - files.length + index
+        }));
+
+        artworks[currentMonth].unshift(...newItems);
+        $('#uploadModal').classList.remove('show');
+        $('#uploadPicker').value = '';
+        $('#uploadTitle').value = '新作';
+        $('#uploadNote').value = '记录创作灵感、主题或过程说明。';
+        renderMonths();
+        renderGallery();
+        if ($('#allImagesModal').classList.contains('show')) renderAllImages();
+        toast(`正在保存 ${files.length} 张图片...`);
+
+        await saveArtworksBulk(newItems);
+        setUploadBusy(false);
+        toast(`已上传 ${files.length} 张图片`);
+      } catch (error) {
+        console.error(error);
+        setUploadBusy(false);
+        toast('上传失败，请减少单次图片数量后重试');
+      }
+    }
+
+    function navigateFromTrigger(trigger) {
+      showPage(trigger.dataset.go);
+      if (trigger.dataset.go !== 'gallery') {
+        history.replaceState(null, '', `${window.location.pathname}${window.location.search}`);
+      }
+    }
+
+    $$('[data-go]').forEach(btn => {
+      btn.addEventListener('click', event => {
+        if (editMode && event.target.closest('.editable')) return;
+        navigateFromTrigger(btn);
+      });
+      btn.addEventListener('keydown', event => {
+        if (event.key !== 'Enter' && event.key !== ' ') return;
+        if (editMode && event.target.closest('.editable')) return;
+        event.preventDefault();
+        navigateFromTrigger(btn);
+      });
+    });
+    $('#closePreview').addEventListener('click', closePreview);
+    $('#previewModal').addEventListener('click', event => {
+      if (event.target === $('#previewModal')) closePreview();
+    });
+    document.addEventListener('click', event => {
+      if (!editMode) return;
+      const editableTarget = event.target.closest('.editable[contenteditable="true"]');
+      if (editableTarget) event.stopPropagation();
+    }, true);
+    $('#viewAllBtn').addEventListener('click', openAllImages);
+    $('#closeAllImages').addEventListener('click', closeAllImages);
+    $('#allImagesModal').addEventListener('click', event => {
+      if (event.target === $('#allImagesModal')) closeAllImages();
+    });
+    $('#previewTitle').addEventListener('blur', async () => {
+      if (!editMode || !previewItemId) return;
+      const item = artworks[currentMonth].find(art => String(art.id) === String(previewItemId));
+      if (!item) return;
+      item.title = $('#previewTitle').textContent.trim() || '未命名作品';
+      await saveArtwork(item);
+      renderGallery();
+      renderMonths();
+      toast('作品标题已保存');
+    });
+    $('#previewNote').addEventListener('blur', async () => {
+      if (!editMode || !previewItemId) return;
+      const item = artworks[currentMonth].find(art => String(art.id) === String(previewItemId));
+      if (!item) return;
+      item.note = $('#previewNote').textContent.trim();
+      await saveArtwork(item);
+      renderGallery();
+      toast('作品注释已保存');
+    });
+    $('#uploadBtn').addEventListener('click', () => {
+      if (!editMode) {
+        if (!canEdit) return;
+        openUploadAfterPin = true;
+        $('#pinModal').classList.add('show');
+        setTimeout(() => $('#pinInput').focus(), 50);
+        return;
+      }
+      $('#uploadModal').classList.add('show');
+    });
+    $('#cancelUpload').addEventListener('click', () => $('#uploadModal').classList.remove('show'));
+    $('#confirmUpload').addEventListener('click', uploadSelectedFiles);
+    $('#cancelPin').addEventListener('click', () => {
+      openUploadAfterPin = false;
+      pendingDeleteId = null;
+      pendingCategoryChange = null;
+      $('#pinModal').classList.remove('show');
+    });
+    $('#confirmPin').addEventListener('click', () => {
+      if (!canEdit) return;
+      if ($('#pinInput').value === OWNER_PIN) {
+        editMode = true;
+        sessionStorage.setItem(STORE_EDIT, '1');
+        $('#pinModal').classList.remove('show');
+        $('#pinInput').value = '';
+        updateEditMode();
+        toast('已进入编辑模式');
+        if (openUploadAfterPin && currentPage === 'gallery') {
+          openUploadAfterPin = false;
+          $('#uploadModal').classList.add('show');
+        } else if (pendingDeleteId && currentPage === 'gallery') {
+          const id = pendingDeleteId;
+          pendingDeleteId = null;
+          requestDeleteArtwork(id);
+        } else if (pendingCategoryChange && currentPage === 'gallery') {
+          const change = pendingCategoryChange;
+          pendingCategoryChange = null;
+          saveCardCategory(change.id, change.category);
+        }
+      } else {
+        toast('密码不正确');
+      }
+    });
+    $('#editBtn').addEventListener('click', () => {
+      if (editMode) {
+        editMode = false;
+        sessionStorage.setItem(STORE_EDIT, '0');
+        updateEditMode();
+        toast('已切换为浏览模式');
+      } else {
+        openUploadAfterPin = false;
+        pendingDeleteId = null;
+        pendingCategoryChange = null;
+        $('#pinModal').classList.add('show');
+        setTimeout(() => $('#pinInput').focus(), 50);
+      }
+    });
+
+    async function initApp() {
+      setupHeroGif();
+      prepareEditableTexts();
+      loadTexts();
+      await loadArtworks();
+      renderMonths();
+      updateEditMode();
+      observeReveals();
+      const initialMonth = monthFromHash();
+      if (initialMonth) openMonth(initialMonth);
+    }
+
+    initApp();
+  </script>
+</body>
+</html>

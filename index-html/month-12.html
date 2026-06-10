@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>12月作品 | 2026年中总结</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/font-awesome@4.7.0/css/font-awesome.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=ZCOOL+KuaiLe&family=Ma+Shan+Zheng&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        main: '#FF8A29',
+                        paper: '#FFF9F0',
+                        line: '#444444'
+                    },
+                    fontFamily: {
+                        art: ['"Ma Shan Zheng"', '"ZCOOL KuaiLe"', 'sans-serif']
+                    }
+                }
+            }
+        }
+    </script>
+    <style type="text/tailwindcss">
+        @layer utilities {
+            .hand-border {
+                border: 2px solid #444;
+                border-radius: 14px;
+                box-shadow: 3px 3px 0 #FF8A29;
+            }
+            .doodle-deco {
+                background-image: radial-gradient(#ffc898 8%, transparent 8%);
+                background-size: 20px 20px;
+                opacity: 0.15;
+            }
+            .card-hover {
+                transition: all 0.25s ease;
+            }
+            .card-hover:hover {
+                transform: translateY(-5px);
+                box-shadow: 5px 5px 0 #FF8A29;
+            }
+            .fade-in {
+                opacity: 0;
+                transform: translateY(25px);
+                animation: fadeIn 0.7s ease-out forwards;
+            }
+            @keyframes fadeIn {
+                to { opacity: 1; transform: translateY(0); }
+            }
+        }
+    </style>
+</head>
+<body class="bg-paper text-line relative min-h-screen">
+    <div class="doodle-deco fixed inset-0 -z-10"></div>
+
+    <header class="max-w-6xl mx-auto px-4 py-6">
+        <a href="index.html" class="inline-flex items-center hand-border bg-white px-4 py-2 card-hover">
+            <i class="fa fa-arrow-left mr-2"></i> 返回首页
+        </a>
+        <h1 class="text-2xl font-art font-bold mt-4 text-center">12月 插画作品</h1>
+    </header>
+
+    <main class="max-w-6xl mx-auto px-4 pb-20">
+        <div id="workGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 mb-12 fade-in"></div>
+
+        <div class="text-center fade-in">
+            <label class="hand-border bg-white inline-block px-6 py-3 cursor-pointer card-hover">
+                <i class="fa fa-upload text-main mr-2"></i> 上传当月作品
+                <input type="file" id="fileUpload" class="hidden" accept="image/*">
+            </label>
+            <p class="mt-2 text-sm text-gray-500">仅本地可上传，他人浏览无上传权限</p>
+        </div>
+    </main>
+
+    <div id="imgModal" class="fixed inset-0 bg-black/90 z-50 hidden flex items-center justify-center p-4">
+        <img id="previewImg" class="max-w-full max-h-[90vh] object-contain rounded-lg">
+    </div>
+
+    <script>
+        const storageKey = "works_12";
+        let workList = JSON.parse(localStorage.getItem(storageKey)) || [];
+        const workGrid = document.getElementById('workGrid');
+        const fileUpload = document.getElementById('fileUpload');
+        const modal = document.getElementById('imgModal');
+        const previewImg = document.getElementById('previewImg');
+
+        function renderWorks() {
+            workGrid.innerHTML = "";
+            workList.forEach(src => {
+                const card = document.createElement('div');
+                card.className = "hand-border bg-white overflow-hidden card-hover";
+                card.innerHTML = `<img src="${src}" class="w-full h-auto cursor-pointer">`;
+                workGrid.appendChild(card);
+            });
+        }
+        renderWorks();
+
+        const isLocal = window.location.protocol === 'file:' || window.location.hostname === '127.0.0.1' || window.location.hostname === 'localhost';
+        if (!isLocal) fileUpload.disabled = true;
+
+        fileUpload.addEventListener('change', (e) => {
+            const file = e.target.files[0];
+            if (!file) return;
+            const reader = new FileReader();
+            reader.onload = () => {
+                workList.unshift(reader.result);
+                localStorage.setItem(storageKey, JSON.stringify(workList));
+                renderWorks();
+            };
+            reader.readAsDataURL(file);
+            fileUpload.value = "";
+        });
+
+        document.addEventListener('click', (e) => {
+            if (e.target.tagName === "IMG") {
+                modal.classList.remove('hidden');
+                previewImg.src = e.target.src;
+            }
+        });
+        modal.addEventListener('click', () => modal.classList.add('hidden'));
+    </script>
+</body>
+</html>
